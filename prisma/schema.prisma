@@ -1,0 +1,31 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+}
+
+model Account {
+  id            String      @id @default(uuid())
+  username      String      @unique
+  fullName      String?
+  profilePicUrl String?
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+  statistics    Statistic[]
+}
+
+model Statistic {
+  id             String   @id @default(uuid())
+  accountId      String
+  account        Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+  followersCount Int
+  followingCount Int
+  createdAt      DateTime @default(now())
+
+  @@index([accountId, createdAt])
+}

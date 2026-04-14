@@ -1,5 +1,5 @@
 import prisma from "@/lib/prisma";
-import { AddAccountForm } from "@/components/AddAccountForm";
+import { AddAccountModal } from "@/components/AddAccountModal";
 import Image from "next/image";
 import Link from "next/link";
 import { TrendingUp, TrendingDown, Users, UserPlus } from "lucide-react";
@@ -28,7 +28,7 @@ export default async function DashboardPage() {
             Instagram hesaplarının takipçi değişimlerini analiz et!
           </p>
         </div>
-        <AddAccountForm />
+        <AddAccountModal />
       </div>
 
       {accounts.length === 0 ? (
